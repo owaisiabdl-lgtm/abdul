@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffd7e8">
+<title>A Little Birthday Diary</title>
+<style>
+:root{--pink:#ff77ad;--pale:#ffe6f0;--blue:#8edcff;--deep:#277da4;--ink:#57445a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;overflow-x:hidden;background:linear-gradient(135deg,#ffe3ee 0%,#e1f5ff 52%,#fce5f6 100%);font-family:Georgia,'Times New Roman',serif;color:var(--ink);display:grid;place-items:center;padding:24px}
+body:before,body:after{content:"♡";position:fixed;z-index:0;font-family:Arial;color:#ff78ad55;pointer-events:none}
+body:before{font-size:240px;left:-45px;top:4%}body:after{font-size:300px;right:-60px;bottom:-60px;color:#54bce955}
+.float{position:fixed;z-index:0;opacity:.55;animation:float 8s ease-in-out infinite;pointer-events:none}
+.f1{left:9%;bottom:12%;font-size:35px;color:#ff71a9}.f2{right:12%;top:12%;font-size:42px;color:#38addb;animation-delay:1s}.f3{left:18%;top:18%;font-size:22px;color:#ff71a9;animation-delay:2s}.f4{right:18%;bottom:14%;font-size:28px;color:#38addb;animation-delay:3s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-18px) rotate(8deg)}}
+.scene{position:relative;z-index:1;width:min(440px,100%);perspective:1400px}
+.hint{text-align:center;font:600 13px Arial,sans-serif;letter-spacing:2px;color:#a45d84;margin-bottom:16px;text-transform:uppercase}
+.book{position:relative;min-height:560px;border-radius:14px 24px 24px 14px;background:linear-gradient(110deg,#f9bbd4 0%,#ffddec 13%,#f8fbff 14%,#fff 100%);box-shadow:0 22px 55px #5d749033,0 3px 0 #fff inset;overflow:hidden;border:1px solid #fff9}
+.book:before{content:"";position:absolute;top:0;bottom:0;left:24px;width:2px;background:#f0b7d1;opacity:.8}
+.cover{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:34px 30px;border-radius:12px 22px 22px 12px;background:linear-gradient(145deg,#ffb9d5,#ffd9e8 48%,#b9e9ff);border:5px double #fff8;transform-origin:left center;transition:transform 1s ease,opacity .8s ease;backface-visibility:hidden}
+.cover:after{content:"";position:absolute;inset:13px;border:1px solid #fff9;border-radius:8px 17px 17px 8px;pointer-events:none}
+.cover.open{transform:rotateY(-108deg);opacity:0;pointer-events:none}
+.sticker{font-size:62px;filter:drop-shadow(0 5px 4px #a45d8444);margin-bottom:16px}
+.cover h1{font-size:clamp(30px,8vw,42px);line-height:1.1;margin:0 0 14px;color:#9d4776}
+.cover p{font:15px Arial,sans-serif;letter-spacing:1px;color:#5e7f9b;margin:0 0 27px}
+button{border:0;cursor:pointer;border-radius:30px;padding:13px 22px;font:700 14px Arial,sans-serif;letter-spacing:.4px;color:#fff;background:linear-gradient(90deg,#f47cae,#65c8ec);box-shadow:0 7px 18px #ca83b355;transition:transform .2s}
+button:hover{transform:translateY(-2px)}
+.pages{position:relative;min-height:560px;padding:47px 38px 32px 52px;display:flex;flex-direction:column;justify-content:center;text-align:center;background:repeating-linear-gradient(to bottom,transparent 0,transparent 35px,#d7e9f2 36px);border-radius:10px 22px 22px 10px}
+.pages:after{content:"";position:absolute;inset:12px 12px 12px 38px;border:1px solid #f6c8dc;border-radius:5px 15px 15px 5px;pointer-events:none}
+.page{display:none;animation:appear .65s ease}
+.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.small{font:700 11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#4d9fc4;margin-bottom:17px}
+h2{font-size:34px;color:#df679b;margin:0 0 18px}
+.message{font-size:19px;line-height:1.75;margin:0 auto 20px;max-width:310px}
+.heartline{font-size:36px;letter-spacing:8px;margin:14px 0;color:#f17dac}
+.note{font:14px/1.8 Arial,sans-serif;color:#6089a0}
+.controls{position:relative;z-index:1;display:flex;justify-content:center;gap:12px;margin-top:24px;flex-wrap:wrap}
+.controls button.secondary{background:linear-gradient(90deg,#79c9e8,#80aee8)}
+.end{font-size:54px;margin:2px 0 12px}
+.closed-note{display:none;position:absolute;inset:0;z-index:4;align-items:center;justify-content:center;text-align:center;padding:35px;background:linear-gradient(145deg,#ffc5dc,#c8edff);border:5px double #fff9;border-radius:14px;color:#924a78}
+.closed-note.show{display:flex;animation:appear .7s ease}
+.closed-note h2{font-size:30px}
+.footer{text-align:center;font:11px Arial,sans-serif;color:#9b83a2;margin-top:15px;letter-spacing:1px}
+@media(max-width:420px){body{padding:14px}.book,.pages{min-height:530px}.pages{padding:38px 25px 28px 43px}.message{font-size:17px}.cover h1{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="float f1">♡</div><div class="float f2">♥</div><div class="float f3">✧</div><div class="float f4">♡</div>
+<main class="scene">
+<div class="hint">A little surprise for you ✦</div>
+<section class="book" aria-label="Birthday diary">
+<div class="pages">
+ <article class="page active" id="page1">
+  <div class="small">A special day · A special you</div>
+  <h2>Happy Birthday!</h2>
+  <div class="heartline">♡ ♥ ♡</div>
+  <p class="message">Wishing you a day filled with smiles, sweet moments, and all the little things that make you happy.</p>
+  <p class="note">May this new year of your life bring you peace, good health, happiness, and beautiful surprises.</p>
+  <div class="controls"><button onclick="showPage(2)">Turn the page →</button></div>
+ </article>
+ <article class="page" id="page2">
+  <div class="small">A wish from the heart</div>
+  <div class="end">🌷</div>
+  <h2>Best Wishes</h2>
+  <p class="message">May every dream you hold find its way to you. Keep shining, keep smiling, and may life always give you reasons to be happy.</p>
+  <div class="heartline">💗 💙 💗</div>
+  <p class="note">Sending you lots of warm wishes on your special day.</p>
+  <div class="controls"><button class="secondary" onclick="showPage(1)">← Back</button><button onclick="closeDiary()">Finish ✨</button></div>
+ </article>
+</div>
+<div class="cover" id="cover">
+ <div class="sticker">🎀</div>
+ <h1>A Birthday<br>Diary</h1>
+ <p>Made with warm wishes & little hearts</p>
+ <button onclick="openDiary()">Tap to open ♡</button>
+ </div>
+<div class="closed-note" id="closed">
+ <div><div class="end">💗</div><h2>With Best Wishes</h2><p class="note">The little diary is now closed.<br>Have a beautiful birthday!</p><button onclick="reopenDiary()">Open again</button></div>
+</div>
+</section>
+<div class="footer">MADE WITH ♡ JUST FOR YOUR SPECIAL DAY</div>
+</main>
+<script>
+let current=1;
+function openDiary(){document.getElementById('cover').classList.add('open');document.getElementById('closed').classList.remove('show');showPage(1)}
+function showPage(n){current=n;document.querySelectorAll('.page').forEach((p,i)=>p.classList.toggle('active',i===n-1))}
+function closeDiary(){document.getElementById('cover').classList.remove('open');document.getElementById('closed').classList.add('show')}
+function reopenDiary(){document.getElementById('closed').classList.remove('show');document.getElementById('cover').classList.add('open');showPage(1)}
+</script>
+</body>
+</html>
